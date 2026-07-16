@@ -1,0 +1,36 @@
+type Query {
+    greeting(name: String): String!
+    books: [Book!]!
+    bookById(id: ID!): Book
+}
+
+type Mutation {
+    addBook(input: AddBookInput!): Book!
+    deleteBook(id: ID!): ID!
+}
+
+type Subscription {
+    bookAdded: Book!
+}
+
+input AddBookInput {
+    title: String!
+    author: String!
+    genre: Genre!
+}
+
+enum Genre {
+    FICTION
+    NON_FICTION
+    SCIENCE_FICTION
+    FANTASY
+    MYSTERY
+    BIOGRAPHY
+}
+
+type Book {
+    id: ID!
+    title: String!
+    author: String!
+    genre: Genre
+}
